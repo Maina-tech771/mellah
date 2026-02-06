@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Mellah 💜</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-main: #f5f0ff;
+  --bg-card: rgba(255,255,255,0.85);
+  --text-main: #3b0764;
+  --purple-main: #7c3aed;
+  --purple-light: #c084fc;
+}
+
+body.dark {
+  --bg-main: radial-gradient(circle, #1e0938, #0f0320);
+  --bg-card: rgba(30,9,56,0.9);
+  --text-main: #e9d5ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg-main);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+/* TOGGLE */
+.toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, var(--purple-main), var(--purple-light));
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  z-index: 999;
+}
+
+/* SCREENS */
+.screen { display: none; text-align: center; padding: 2rem; }
+.screen.active { display: block; }
+
+/* GIFT */
+.gift-box {
+  width: 180px;
+  height: 140px;
+  background: var(--purple-main);
+  border-radius: 12px;
+  position: relative;
+  cursor: pointer;
+  margin: auto;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 100%;
+  background: var(--purple-light);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.gift-box::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 30px;
+  background: var(--purple-light);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+h1 {
+  font-family: "Great Vibes", cursive;
+  font-size: 3.2rem;
+  color: var(--text-main);
+}
+
+.subtitle { color: var(--purple-main); }
+
+/* CARD */
+.card {
+  background: var(--bg-card);
+  padding: 3rem;
+  border-radius: 22px;
+  box-shadow: 0 30px 60px rgba(124,58,237,0.35);
+  max-width: 420px;
+}
+
+.card h2 {
+  font-family: "Great Vibes", cursive;
+  font-size: 3.4rem;
+  color: var(--purple-main);
+}
+
+.for-name {
+  margin: 1rem 0 1.5rem;
+  color: var(--text-main);
+}
+
+/* BUTTONS */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+}
+
+button {
+  padding: 0.8rem 2.4rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.yes {
+  background: linear-gradient(135deg, var(--purple-main), var(--purple-light));
+  color: white;
+}
+
+.no {
+  background: #ede9fe;
+  color: #3b0764;
+  position: absolute;
+}
+
+/* MESSAGE */
+.message { margin-top: 1.5rem; color: var(--purple-main); }
+
+/* CELEBRATION */
+#celebration {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti, .balloon, .heart {
+  position: absolute;
+  animation: rise 6s linear infinite;
+}
+
+.confetti { width: 10px; height: 18px; }
+
+.balloon {
+  width: 42px;
+  height: 55px;
+  background: radial-gradient(circle at 30% 30%, #e9d5ff, #7c3aed);
+  border-radius: 50% 50% 45% 45%;
+}
+
+.heart {
+  width: 20px;
+  height: 20px;
+  background: #c084fc;
+  transform: rotate(45deg);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: #c084fc;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before { top: -10px; }
+.heart::after { left: -10px; }
+
+@keyframes rise {
+  from { transform: translateY(110vh) rotate(0deg); }
+  to { transform: translateY(-120vh) rotate(360deg); }
+}
+
+/* FINAL MESSAGE */
+.love-text {
+  max-width: 600px;
+  text-align: center;
+  color: var(--purple-main);
+}
+
+.love-text h3 {
+  font-family: "Great Vibes", cursive;
+  font-size: 3.8rem;
+  margin-bottom: 1rem;
+}
+
+.love-text p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="toggle" onclick="toggleTheme()">🌙 Toggle</div>
+
+<!-- GIFT -->
+<div class="screen active" id="giftScreen">
+  <h1>Here is a Gift for You 💜</h1>
+  <p class="subtitle">Tap to open</p><br/>
+  <div class="gift-box" onclick="openGift()"></div>
+</div>
+
+<!-- VALENTINE -->
+<div class="screen" id="valentineScreen">
+  <div class="card">
+    <h2>Will you be my Valentine? 💜</h2>
+    <div class="for-name">For <strong>Mellah</strong></div>
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💖</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+    <div class="message" id="message"></div>
+  </div>
+</div>
+
+<div id="celebration"></div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const celebration = document.getElementById("celebration");
+
+function openGift() {
+  giftScreen.classList.remove("active");
+  valentineScreen.classList.add("active");
+}
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.transform =
+    `translate(${Math.random()*220-110}px, ${Math.random()*140-70}px)`;
+});
+
+noBtn.addEventListener("click", () => {
+  message.textContent = "Oops… there is nothing like NO 😌";
+});
+
+function yesClicked() {
+  if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
+
+  valentineScreen.innerHTML = `
+    <div class="love-text">
+      <h3>For Mellah 💜</h3>
+      <p>
+        You make my days brighter, my heart calmer, and my world happier just by being in it.
+        Every laugh, every moment, and every memory with you means more to me than words can say.
+        I’m grateful for you today and always.
+      </p>
+    </div>
+  `;
+
+  for (let i = 0; i < 40; i++) {
+    create("confetti");
+    create("balloon");
+    create("heart");
+  }
+}
+
+function create(type) {
+  const el = document.createElement("div");
+  el.className = type;
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = 3 + Math.random() * 4 + "s";
+  el.style.background = Math.random() > 0.5 ? "#7c3aed" : "#c084fc";
+  celebration.appendChild(el);
+  setTimeout(() => el.remove(), 8000);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
+
+
